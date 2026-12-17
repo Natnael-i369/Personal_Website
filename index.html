@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | NG.</title>
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+    <style>html[data-theme="dark"]{background:#0b1220;color-scheme:dark}</style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">NG.</a>
+      <h1 id="color">HOME </h1>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="now.html">Now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <br>
+  <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Hi, I'm Natnael Getachew</p>
+          <h1>Building Reliable Systems &amp; Clean Web Applications</h1>
+          <p class="value-statement">
+            I am a Software Engineering student specializing in backend architecture, networking, and responsive web development to turn complex logic into dependable software.
+          </p>
+          <div class="hero-actions">
+            <a href="projects.html"class="btn btn-primary">Explore My Work</a>
+            <a href="Contact.html"class="btn btn-secondary">Contact Me</a>
+          </div>
+        </div>
+
+        
+        <div class="hero-media">
+          
+          <img
+            src="portrait.jpg"
+            alt="Portrait of Natnael Getachew"
+            class="portrait-img"
+            width="260"
+            height="260"
+            onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='portrait.jpg?retry';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <div class="portrait-placeholder" style="display: none;">
+            <span> Photo<br /><small>(portrait.jpg)</small></span>
+          </div>
+          <div>
+        <p class="role-line">A <span class="typed" data-words=" Software Engineering student, Backend developer, Networking enthusiast, Problem solver">Software Engineering student</span></p>
+      </div>
+
+        </div>
+      </div>
+      
+    </section>
+    
+    
+  <script src="script.js" defer></script>
+</body>
+</html>

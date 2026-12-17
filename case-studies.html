@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies | NG.</title>
+  <meta name="description" content="Short case studies of three projects: a hospital queue system, a lightweight authentication server, and an enterprise network simulation.">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">NG.</a>
+      <h1 id="color">CASE STUDIES</h1>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="now.html">Now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container case-container">
+      <a class="back-link" href="projects.html">&larr; Back to projects</a>
+
+      <h2 class="section-title">Three Projects in Depth</h2>
+      <p class="page-intro">
+        Each project with the problem it solves, how I approached it, and what it achieved.
+      </p>
+
+      <ul class="project-menu">
+        <li><a href="#hospital-queue">Hospital Queue System</a></li>
+        <li><a href="#auth-server">Authentication Server</a></li>
+        <li><a href="#network-simulation">EEU Network Simulation</a></li>
+      </ul>
+
+      <!-- ===== Project 1: Hospital Queue ===== -->
+      <article class="case-study" id="hospital-queue">
+        <p class="project-category">Systems &amp; data structures</p>
+        <h2>Hospital Queue Management System</h2>
+
+        <h3>Problem</h3>
+        <p>
+          First come, first served is the wrong rule in a hospital. Critical patients need to be seen
+          before minor cases, and the waiting list must not be lost if the system restarts.
+        </p>
+
+        <h3>Approach</h3>
+        <p>
+          I built a triage-based scheduling engine in C++. A priority queue decides who is served next,
+          linked lists hold the patient records, and every change is saved to a file.
+        </p>
+
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Faster intake through automatic prioritisation of urgent cases,
+          immediate access to critical patient records, and queue data that survives restarts.
+        </div>
+
+        <p class="tech-stack">C++ &middot; Priority queues &middot; Linked lists &middot; File I/O</p>
+        <a class="repo-link" href="https://github.com/Natnael-i369/server" target="_blank" rel="noopener noreferrer">View more on GitHub &rarr;</a>
+      </article>
+
+      <!-- ===== Project 2: Authentication Server ===== -->
+      <article class="case-study" id="auth-server">
+        <p class="project-category">Backend web architecture</p>
+        <h2>Lightweight C++ Authentication Server</h2>
+
+        <h3>Problem</h3>
+        <p>
+          The Hospital Management System's frontend is a set of plain HTML pages that run separately
+          from the backend. Each page needs to know who the user is and what they are allowed to do
+          (receptionist, triage nurse, doctor or admin), without a heavy runtime, a database server
+          or a third-party crypto library.
+        </p>
+
+        <h3>Approach</h3>
+        <p>
+          I built a multithreaded REST API server in C++ with the Crow microframework and Asio. It
+          runs separately from the frontend, so the two can change independently.
+        </p>
+        <ul class="approach-list">
+          <li>Logging in returns a session token that is valid for 8 hours and sent with every later request.</li>
+          <li>Every sensitive endpoint checks the user's role before it runs.</li>
+          <li>Removing a doctor account ends that user's active sessions straight away.</li>
+          <li>Mutexes protect the shared user and session data under concurrent requests.</li>
+        </ul>
+
+        <div class="outcome-box">
+          <strong>Outcome:</strong> A complete login, session and role-based access layer in a single
+          C++ source file with no database or external crypto library. The frontend talks to it
+          through a small JSON API, and removing a user cuts off their access immediately.
+        </div>
+
+        <p>
+          <strong>Next steps:</strong> Replace the unsalted SHA-256 password hashing with bcrypt or
+          Argon2, and add HTTPS and login rate limiting.
+        </p>
+
+        <p class="tech-stack">C++ &middot; Crow &middot; Asio &middot; REST/JSON</p>
+        <a class="repo-link" href="https://github.com/Natnael-i369/autentication" target="_blank" rel="noopener noreferrer">View more on GitHub &rarr;</a>
+      </article>
+
+      <!-- ===== Project 3: EEU Network Simulation ===== -->
+      <article class="case-study" id="network-simulation">
+        <p class="project-category">Network engineering</p>
+        <h2>Enterprise EEU (Ethiopian Electric Utility) Bureau-Level Network Simulation</h2>
+
+        <h3>Problem</h3>
+        <p>
+          A flat network puts every department in one broadcast domain. That creates extra broadcast
+          traffic and lets any host reach any other, including systems that should be restricted.
+          The bureau needed its departments separated, controlled communication between them, and
+          an efficient routing path.
+        </p>
+
+        <h3>Approach</h3>
+        <p>
+          I designed a simulated bureau network for the Ethiopian Electric Utility in Cisco Packet
+          Tracer, using a hierarchical design.
+        </p>
+        <ul class="approach-list">
+          <li>An access layer connects end users, and a core layer handles routing and policy.</li>
+          <li>Each department sits on its own VLAN, with trunking between the layers.</li>
+          <li>Inter-VLAN routing and access controls decide which departments can talk to each other.</li>
+        </ul>
+
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Broadcast domains isolated across 4+ departmental VLANs, no
+          unauthorised cross-VLAN traffic, and more efficient routing.
+        </div>
+
+        <p class="tech-stack">Cisco Packet Tracer &middot; VLANs &middot; Trunking &middot; Inter-VLAN routing &middot; Access control</p>
+        <a class="repo-link" href="https://github.com/Natnael-i369/EEU-Network-Simulation" target="_blank" rel="noopener noreferrer">View more on GitHub &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    &copy; 2026 NG. All rights reserved.
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | NG.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer>
+      try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){}
+    </script>
+    
+</head>
+<body>
+   <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">NG.</a>
+      <h1 id="color">PROJECTS</h1>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>   
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="now.html">Now</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+<div class="projects-grid">
+          <article class="project-card">
+            <div class="project-meta">Systems &amp; Data Structures</div>
+            <h3>Hospital Queue Management System</h3>
+            <p class="project-summary">
+              Designed a triage-based patient scheduling engine in C++ using priority queues and linked lists with persistent file storage.
+            </p>
+            <div class="outcome-box">
+              <strong>Outcome &amp; Impact:</strong> Streamlined patient intake by automatically prioritizing urgent cases, ensuring immediate access to critical patient records, and preserving queue data reliably across system restarts.
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">C++ &bull; Priority Queues &bull; File I/O</span>
+              <a href="case-studies.html" class="case-link" >Case Study &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">Backend Web Architecture</div>
+            <h3>Lightweight C++ Authentication Server</h3>
+            <p class="project-summary">
+              Built a multithreaded REST API server using the Crow microframework and Asio as a part of the HMS System, to authenticate frontend user sessions.
+            </p>
+            <div class="outcome-box">
+              <strong>Outcome &amp; Impact:</strong> Reduced memory overhead compared to heavy runtime stacks and delivered sub-10ms local authentication responses with decoupled frontend integration.
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">C++ &bull; Crow &bull; Asio &bull; REST</span>
+              <a href="case-studies.html" class="case-link">Case Study &rarr;</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">Network Engineering</div>
+            <h3>Enterprise EEU(Ethiopian Electric Utility) Bureau level Network Simulation</h3>
+            <p class="project-summary">
+              Architected a hierarchical access-and-core EEU bureau network in Cisco Packet Tracer with segmented departments and access controls.
+            </p>
+            <div class="outcome-box">
+              <strong>Outcome &amp; Impact:</strong> Isolated broadcast domains across 4+ departmental VLANs, eliminating unauthorized cross-VLAN traffic and improving routing efficiency.
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">Packet Tracer &bull; VLANs &bull; Routing</span>
+              <a href="case-studies.html" class="case-link">Case Study &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+</body>
+</html>
